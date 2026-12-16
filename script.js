@@ -140,8 +140,8 @@ function AZBbeenden() {
 startButton.addEventListener("click", AZBstarten);
 stopButton.addEventListener("click", AZBbeenden);
 
-historieAnzeigen();
 statistikAktualisieren();
+historieAnzeigen();
 
 let gespeicherterStart = localStorage.getItem("aktiverAZB");
 
