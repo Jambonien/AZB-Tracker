@@ -2,6 +2,8 @@ const anzahlAZBAnzeige = document.getElementById("anzahlAZB");
 const gesamtDauerAnzeige = document.getElementById("gesamtDauer");
 const durchschnittDauerAnzeige = document.getElementById("durchschnittDauer");
 
+const letzterAZBAnzeige = document.getElementById("letzterAZB");
+
 const statusAnzeige = document.getElementById("status");
 const timerAnzeige = document.getElementById("timer");
 
@@ -100,6 +102,29 @@ function statistikAktualisieren() {
 
 });
 
+function letzterAZBAktualisieren() {
+    if (historie.length === 0) {
+         letzterAZBAnzeige.textContent = "Noch kein AZB";
+        return;
+}
+
+let letzterEintrag = historie[historie.length - 1];
+
+}
+
+let vergangeneZeit = Date.now() - letzterEintrag.endZeit;
+
+let sekunden = Math.floor(vergangeneZeit / 1000) % 60;
+let minuten = Math.floor(vergangeneZeit / 60000) % 60;
+let stunden = Math.floor(vergangeneZeit / 3600000);
+
+let formatierteZeit =
+    String(stunden).padStart(2, "0") + ":" +
+    String(minuten).padStart(2, "0") + ":" +
+    String(sekunden).padStart(2, "0");
+
+letzterAZBAnzeige.textContent = formatierteZeit;
+
 gesamtDauerAnzeige.textContent = zeitFormatieren(gesamtDauer);
 
 let durchschnitt = 0;
@@ -107,7 +132,7 @@ let durchschnitt = 0;
 if (historie.length > 0) {
     durchschnitt = gesamtDauer / historie.length;
 }
-    
+
 durchschnittDauerAnzeige.textContent = zeitFormatieren(durchschnitt);
 
 }
@@ -128,7 +153,8 @@ function AZBbeenden() {
     });
 
     localStorage.setItem("AZBHistorie", JSON.stringify(historie));
-
+    
+    statistikAktualisieren();
     historieAnzeigen();
 
     statusAnzeige.textContent = "Aktuell wird kein AZB begangen.";
@@ -140,8 +166,12 @@ function AZBbeenden() {
 startButton.addEventListener("click", AZBstarten);
 stopButton.addEventListener("click", AZBbeenden);
 
-statistikAktualisieren();
 historieAnzeigen();
+statistikAktualisieren();
+
+letzterAZBAktualisieren();
+
+setInterval(letzterAZBAktualisieren, 1000);
 
 let gespeicherterStart = localStorage.getItem("aktiverAZB");
 
