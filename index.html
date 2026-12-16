@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+
+<html lang = "de">
+
+<head>
+    <meta charset = "UTF-8">
+    <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+    <title>AZB</title> 
+    
+    <link rel = "stylesheet" href = "style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <header>
+        <h1>AZB-Tracker</h1>
+    </header>
+
+    <main>
+
+        <section class="timerKarte">
+
+            <p id="status">Aktuell wird kein AZB begangen.</p>
+
+            <h2 id="timer">00:00:00</h2>
+
+            <div class="buttons">
+                <button id="startButton">AZB beginnen</button>
+                <button id="stopButton" disabled>AZB beenden</button>
+            </div>
+
+        </section>
+
+        <section class="statistikKarte">
+
+            <h2>Deine Statistik</h2>
+
+            <p>Anzahl AZB: <span id="anzahlAZB">0</span></p>
+
+            <p>Gesamtdauer: <span id="gesamtDauer">00:00:00</span></p>
+
+            <p>Durchschnittliche Dauer: <span id="durchschnittDauer">00:00:00</span></p>
+
+        </section>
+
+        <section class="historieKarte">
+
+            <h2>Vergangene AZB</h2>
+
+            <div id="history">
+                <p>Noch keinen AZB begangen.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
